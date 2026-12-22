@@ -1,0 +1,132 @@
+/* Hallmark · shape: Drei Formen, drei Entwürfe · genre: editorial · theme: custom · job: book · idea: "Die Zahnärztin, die jeden Schritt erklärt: sehen und verstehen statt perfektes Lächeln" · vibe: "ruhig, warm, fachlich, wienerisch hell"
+ * paper: #FAF8F5 · accent: #E8A917 · display: Fraunces · body: Plus Jakarta Sans · hero: Text neben Pillenformen aus Porträts, Behandlungen und Bewertungskreis · nav: Marke links, vier Links, Telefon und Termin rechts · footer: folgt in Schritt 4 · imagery: photographs · signature: Mundkamera, folgt in Schritt 3
+ * axes: light/roman-serif/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, Vorlage ist vorgegeben, eigener Inhalt trägt den Unterschied */
+/* Akzentanteil rund 6 bis 12 % der ersten Ansicht: Auftrag gibt etwa 10 % vor, darum posture committed. */
+
+/* ---------- Kopfzeile ---------- */
+.header { position: sticky; top: 0; z-index: var(--z-header); }
+.header::before { content: ""; position: absolute; inset: 0; background: var(--color-paper); border-bottom: 1px solid var(--color-rule); opacity: 0; transition: opacity var(--dur-press) var(--ease); }
+.header.is-solid::before, .header:has(.menu[open])::before { opacity: 1; }
+.header__row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--header); }
+.brand { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; font-weight: 700; font-size: 1.1875rem; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+.nav { display: flex; gap: var(--space-5); }
+.nav a, .header__tel { display: inline-flex; align-items: center; min-height: 48px; font-size: var(--text-sm); font-weight: 500; text-decoration: none; white-space: nowrap; transition: color var(--dur-press) var(--ease); }
+.header__tel { font-weight: 600; }
+[href^="tel:"] { word-spacing: 0.12em; }
+.nav a:hover, .header__tel:hover { color: var(--color-accent-text); }
+.header__side { display: flex; align-items: center; gap: var(--space-4); }
+.menu { display: none; }
+.menu:not([open]) .menu__panel { display: none; }
+
+/* ---------- gemeinsame Teile ---------- */
+.hero__lead { max-width: 34ch; text-wrap: balance; font-size: var(--text-lead); color: var(--color-ink-2); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.shape { position: relative; overflow: hidden; margin: 0; border-radius: var(--radius-pill); background: var(--color-paper-3); isolation: isolate; }
+.shape img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.care { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); padding: var(--space-5) var(--space-3); background: var(--color-ink); color: var(--color-paper); text-align: center; }
+.care h2 { font-size: clamp(1.25rem, 1.9vw, 1.75rem); }
+.care li { font-size: var(--text-sm); line-height: 1.35; }
+.care li + li { margin-top: var(--space-2); }
+.score { display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); text-align: center; line-height: 1.25; font-weight: 600; font-size: clamp(0.9375rem, 1.3vw, 1.125rem); }
+.score strong { display: block; font-size: var(--text-figure); font-weight: 500; line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+
+/* ---------- Bewegung beim Laden, einmal ---------- */
+@keyframes settle { from { transform: scale(1.04); } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.shape img { animation: settle var(--dur-photo) var(--ease); }
+.rise { animation: rise var(--dur-text) var(--ease) backwards; animation-delay: calc(var(--i, 0) * 80ms); }
+
+/* ---------- A: Fläche mit Mosaik ---------- */
+.a__panel { margin-inline: var(--space-4); border-radius: 40px; background: var(--color-paper-2); }
+.a__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: var(--space-6); align-items: center; max-width: calc(var(--container) + 2 * (var(--gutter) - var(--space-4))); min-height: clamp(600px, calc(100svh - var(--header) - var(--space-4)), 820px); margin-inline: auto; padding: var(--space-6) calc(var(--gutter) - var(--space-4)); }
+.a__text { display: grid; gap: var(--space-4); }
+.a__text .hero__actions { margin-top: var(--space-3); }
+.a__mosaic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); height: min(100svh - var(--header) - 120px, 680px); min-height: 500px; }
+.a__left { display: grid; grid-template-rows: minmax(0, 38fr) minmax(0, 62fr); height: 93%; min-width: 0; }
+.a__doc img { object-position: 50% 12%; }
+.a__tall { min-width: 0; height: 100%; container-type: size; background: none; }
+.a__tall img { height: calc(100% - 50cqw); object-position: 50% 20%; }
+.a__tall .score { position: absolute; inset: auto 0 0; }
+
+/* ---------- B: Titel oben, Band aus vier Formen ---------- */
+.b { display: flex; flex-direction: column; min-height: clamp(600px, calc(100svh - var(--header)), 840px); background: linear-gradient(to bottom, var(--color-paper) 62%, var(--color-paper-2) 62%); }
+.b__inner { display: grid; align-content: space-evenly; gap: var(--space-5); flex: 1; padding-block: var(--space-4) var(--space-5); }
+.b__top { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-5); align-items: end; }
+.b__side { display: grid; gap: var(--space-4); }
+.b__band { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.86fr) minmax(0, 0.8fr) minmax(0, 1fr); }
+.b__band > * { min-width: 0; }
+.b__doc img { object-position: 50% 14%; }
+.b__man img { object-position: 50% 30%; }
+
+/* ---------- C: ein grosser Bogen in der Mitte ---------- */
+.c { background: var(--color-paper); }
+.c__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4.4fr) minmax(0, 2.6fr); gap: var(--space-5); min-height: clamp(600px, calc(100svh - var(--header)), 840px); }
+.c__text { display: grid; align-content: center; gap: var(--space-4); padding-block: var(--space-6); }
+.c__arch { position: relative; align-self: stretch; min-width: 0; }
+.c__arch .shape { position: absolute; inset: 0; border-radius: var(--radius-pill) var(--radius-pill) 0 0; }
+.c__arch img { object-position: 50% 30%; }
+.c__arch .score { position: absolute; z-index: var(--z-raised); width: 46%; left: -16%; bottom: var(--space-6); font-size: var(--text-sm); }
+.c__arch .score strong { font-size: clamp(3rem, 4.6vw, 4.25rem); }
+.c__side { display: grid; align-content: space-between; padding-block: var(--space-5) var(--space-6); min-width: 0; }
+.c__doc { aspect-ratio: 4 / 5; }
+.c__doc img { object-position: 50% 14%; }
+.c__side .care { align-items: flex-start; padding: 0; background: none; color: var(--color-ink); text-align: left; }
+
+/* ---------- schmale Schirme ---------- */
+@media (max-width: 75rem) { .header .nav { gap: var(--space-4); } .header__side { gap: var(--space-3); } }
+@media (max-width: 64rem) {
+  .a__panel { margin-inline: var(--space-2); }
+  .a__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); min-height: min(calc(100svh - var(--header) - var(--space-4)), 720px); padding-inline: calc(var(--gutter) - var(--space-2)); }
+  .b { min-height: min(calc(100svh - var(--header)), 640px); }
+  .c__grid { min-height: min(calc(100svh - var(--header)), 760px); }
+  .care { padding-inline: var(--space-2); }
+  .care h2 { font-size: 1.125rem; }
+  .header .nav, .header__side > .btn { display: none; }
+  .menu { display: block; }
+  .menu summary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-3); border: 1px solid var(--color-control); border-radius: var(--radius-control); font-weight: 600; font-size: var(--text-sm); cursor: pointer; list-style: none; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu[open] .menu__panel { position: absolute; inset: 100% 0 auto; display: grid; padding: var(--space-2) var(--gutter) var(--space-4); background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
+  .menu__panel a { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--color-rule); font-weight: 600; text-decoration: none; }
+  .menu__panel a:last-child { border-bottom: 0; }
+  .c__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .c__side { display: none; }
+  .c__arch .score { left: -8%; }
+}
+@media (max-width: 47.99rem) {
+  .line { white-space: nowrap; }
+  .hero__actions .btn { flex: 1 1 auto; padding-inline: var(--space-3); }
+  .score { font-size: var(--text-sm); }
+
+  .a__panel { margin-inline: var(--space-2); border-radius: 28px; }
+  .a__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); min-height: 0; padding: var(--space-5) var(--space-3) var(--space-3); }
+  .a__mosaic { height: 460px; min-height: 0; }
+
+  .b { min-height: 0; background: var(--color-paper); }
+  .b__inner { padding-block: var(--space-4) var(--space-5); }
+  .b__top { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .b__band { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .b__man, .b__band .score { order: -1; aspect-ratio: 1; }
+  .b__doc, .b__care { grid-column: 1 / -1; }
+  .b__doc { aspect-ratio: 2; }
+  .b__doc img { object-position: 50% 17%; }
+  .b__care { min-height: 200px; }
+
+  .c__grid { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
+  .c__text { padding-block: var(--space-4) var(--space-5); gap: var(--space-3); }
+  .c__arch { height: 420px; width: 88%; justify-self: end; }
+  .c__arch .score { width: 144px; left: -12%; bottom: var(--space-4); }
+}
+
+/* ---------- fester Knopf am Telefon ---------- */
+.bar { display: none; }
+@media (max-width: 47.99rem) {
+  .bar { position: fixed; inset: auto 0 0; z-index: var(--z-bar); display: block; padding: var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom)); background: var(--color-paper); border-top: 1px solid var(--color-rule); transition: transform var(--dur-press) var(--ease), visibility var(--dur-press); }
+  .bar .btn { width: 100%; }
+  .bar.is-away { transform: translateY(100%); visibility: hidden; }
+  body { padding-bottom: 72px; }
+}
+
+/* ---------- nur Testseite ---------- */
+.pick { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); padding-block: var(--space-3); background: var(--color-ink); color: var(--color-paper); font-size: var(--text-sm); }
+.pick a { display: inline-flex; min-height: 24px; }

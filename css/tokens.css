@@ -1,0 +1,36 @@
+@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+:root {
+  /* the four client colours */
+  --color-paper: #FAF8F5;
+  --color-ink: #1D2D2A;
+  --color-accent: #E8A917;
+  --color-paper-2: #F1EDE4;
+  /* tints of those four */
+  --color-paper-3: #E5DFD2;
+  --color-ink-2: #465552;
+  --color-muted: #5E6B68;
+  --color-rule: #D3CEC2;
+  --color-control: #7B8683;
+  --color-accent-hover: #D6990A;
+  --color-accent-text: #7A5503;
+  --color-accent-ink: var(--color-ink);
+  --color-focus: #7A5503;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.0625rem, 0.3vw + 1rem, 1.25rem);
+  --text-h1: clamp(2.5rem, 5.5vw, 5rem);
+  --text-h2: clamp(1.875rem, 3.5vw, 3.25rem);
+  --text-figure: clamp(3.5rem, 6.4vw, 6rem);
+  --tracking-display: -0.02em;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 32px; --space-6: 48px; --space-7: 64px; --space-8: 96px; --space-9: 128px;
+  --container: 1280px; --gutter: 64px; --header: 80px;
+  --radius-control: 999px; --radius-photo: 24px; --radius-pill: 999px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-press: 150ms; --dur-text: 400ms; --dur-photo: 900ms;
+  --z-raised: 10; --z-header: 300; --z-bar: 200; --z-skip: 500;
+}
+@media (max-width: 64rem) { :root { --gutter: 32px; } }
+@media (max-width: 47.99rem) { :root { --gutter: 16px; --header: 64px; } }
