@@ -20,7 +20,8 @@
 .menu:not([open]) .menu__panel { display: none; }
 
 /* ---------- gemeinsame Teile ---------- */
-.hero__lead { max-width: 34ch; text-wrap: balance; font-size: var(--text-lead); color: var(--color-ink-2); }
+.line { white-space: nowrap; }
+.hero__lead { max-width: 42ch; text-wrap: balance; font-size: var(--text-lead); color: var(--color-ink-2); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .shape { position: relative; overflow: hidden; margin: 0; border-radius: var(--radius-pill); background: var(--color-paper-3); isolation: isolate; }
 .shape img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -52,7 +53,6 @@
 /* ---------- schmale Schirme ---------- */
 @media (max-width: 75rem) { .header .nav { gap: var(--space-4); } .header__side { gap: var(--space-3); } }
 @media (max-width: 64rem) {
-  .line { white-space: nowrap; }
   .hero__panel { margin-inline: var(--space-2); }
   .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); min-height: min(calc(100svh - var(--header) - var(--space-4)), 720px); padding-inline: calc(var(--gutter) - var(--space-2)); }
   .care { padding-inline: var(--space-2); }
