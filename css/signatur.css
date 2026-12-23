@@ -46,6 +46,3 @@
     .sig__steps li:nth-of-type(3) { animation-name: sig-3; }
   }
 }
-
-/* ---------- nur Testseite ---------- */
-.probe { display: grid; align-content: center; min-height: 60svh; }

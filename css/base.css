@@ -13,6 +13,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 svg { display: block; flex-shrink: 0; }
 button { font: inherit; }
+strong { font-weight: 600; }
 [hidden] { display: none !important; }
 .container { width: 100%; max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 .skip { position: absolute; left: var(--space-3); top: var(--space-3); z-index: var(--z-skip); padding: var(--space-2) var(--space-3); background: var(--color-ink); color: var(--color-paper); transform: translateY(-200%); }

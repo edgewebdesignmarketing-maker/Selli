@@ -1,0 +1,51 @@
+/* Mundkamera: Seite scrollt, das Foto rückt vom Behandlungsraum zum Bildschirm vor.
+   Grundzustand ist die fertige, stille Fassung. Bewegung nur, wo der Browser sie an den Scroll binden kann. */
+.sig { background: var(--color-paper-2); }
+.sig__stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding-block: var(--space-7); }
+.sig__photo { position: relative; overflow: hidden; margin: 0; aspect-ratio: 1; border-radius: var(--radius-photo); background: var(--color-paper-3); isolation: isolate; }
+.sig__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; transform-origin: 38% 48%; }
+.sig__text { display: grid; gap: var(--space-5); min-width: 0; }
+.sig__track { position: relative; }
+.sig__steps { position: relative; display: grid; gap: var(--space-4); margin: 0; padding: 0 0 0 var(--space-4); list-style: none; }
+.sig__steps::before, .sig__line { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--color-rule); }
+.sig__line { background: var(--color-accent); transform-origin: top; }
+.sig__steps strong { display: block; font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
+.sig__steps span { display: block; margin-top: var(--space-1); max-width: 38ch; }
+
+@media (min-width: 48rem) {
+  .sig__photo { aspect-ratio: 16 / 10; }
+  .sig__stage { gap: var(--space-6); padding-block: var(--space-8); }
+}
+@media (min-width: 64.01rem) {
+  .sig__stage { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: center; }
+  .sig__photo { aspect-ratio: auto; height: min(calc(100svh - var(--header) - var(--space-7)), 720px); min-height: 440px; }
+  .sig__steps { gap: var(--space-5); }
+}
+
+@keyframes sig-near { from { transform: scale(1); } to { transform: scale(1.7); } }
+@keyframes sig-zoom { 0%, 12% { transform: scale(1); } 42%, 54% { transform: scale(1.45); } 88%, 100% { transform: scale(1.9); } }
+@keyframes sig-line { 0%, 4% { transform: scaleY(0.24); } 42%, 54% { transform: scaleY(0.62); } 84%, 100% { transform: scaleY(1); } }
+@keyframes sig-1 { 0%, 26% { opacity: 1; } 36%, 100% { opacity: 0.72; } }
+@keyframes sig-2 { 0%, 26% { opacity: 0.72; } 36%, 62% { opacity: 1; } 72%, 100% { opacity: 0.72; } }
+@keyframes sig-3 { 0%, 62% { opacity: 0.72; } 72%, 100% { opacity: 1; } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Telefon, Tablet, niedrige Fenster: nichts wird angehalten */
+    .sig__photo { view-timeline: --sig-photo block; }
+    .sig__photo img { animation: sig-near linear both; animation-timeline: --sig-photo; animation-range: cover 30% cover 62%; }
+  }
+  /* Desktop: die Bühne steht eine Bildschirmhöhe lang still, der Abschnitt ist zwei hoch */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64.01rem) and (min-height: 640px) {
+    .sig { height: 200svh; view-timeline: --sig block; }
+    .sig__stage { position: sticky; top: var(--header); min-height: calc(100svh - var(--header)); padding-block: var(--space-5); }
+    .sig__photo img { animation: sig-zoom linear both; animation-timeline: --sig; animation-range: contain 0% contain 100%; }
+    .sig__line { animation: sig-line linear both; animation-timeline: --sig; animation-range: contain 0% contain 100%; }
+    .sig__steps li { animation: sig-1 linear both; animation-timeline: --sig; animation-range: contain 0% contain 100%; }
+    .sig__steps li:nth-of-type(2) { animation-name: sig-2; }
+    .sig__steps li:nth-of-type(3) { animation-name: sig-3; }
+  }
+}
+
+/* ---------- nur Testseite ---------- */
+.probe { display: grid; align-content: center; min-height: 60svh; }
